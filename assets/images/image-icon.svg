@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+    <!-- Outer Image Frame Border -->
+    <rect x="2" y="2" width="20" height="20" rx="3" stroke="#B78556" stroke-width="2" stroke-linejoin="round"/>
+    
+    <!-- Focal Sun / Micro Circle Accent -->
+    <circle cx="8.5" cy="8.5" r="1.5" fill="#B78556"/>
+    
+    <!-- Vector Background Mountain Ridge Contours -->
+    <path d="M4 20L9.5 13.5L13.5 17.5L16.5 14.5L20 20H4Z" stroke="#B78556" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

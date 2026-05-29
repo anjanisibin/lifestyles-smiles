@@ -7,15 +7,24 @@ get_header();
 
 <main id="primary" class="site-main">
 
-    <!-- 1. HERO SECTION (Semantic tag with original layout classes) -->
+    <!-- 1. HERO SECTION  -->
     <section class="hero-section" aria-label="Welcome Presentation">
         <div class="container hero-inner">
+          
+
+
             <div class="hero-media">
-                <video autoplay loop muted playsinline class="hero-video" preload="auto" aria-hidden="true">
-                    <source src="<?php echo get_template_directory_uri(); ?>/assets/images/Smile GLow up 16-9.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-            </div>
+            <video autoplay loop muted playsinline class="hero-video" id="hero-video" preload="auto" aria-hidden="true">                
+            <source src="<?php echo get_template_directory_uri(); ?>/assets/images/Smile GLow up 16-9.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+    
+
+
+           <button type="button" id="mute-toggle" class="mute-toggle-btn" aria-label="Toggle Mute">
+            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/unmute-icon.svg" id="mute-icon" alt="Toggle Audio">
+           </button>
+        </div>
 
             <div class="hero-content text-center">
                 <h1 class="hero-title">Same-Day Smile <span class="italic-serif text-gold">Glow Up</span></h1>
@@ -28,7 +37,7 @@ get_header();
         </div>
     </section>
 
-    <!-- 2. SUITABILITY OVERVIEW SECTION (Restored exact class structures for image_d79ec7.jpg) -->
+    <!-- 2. SUITABILITY OVERVIEW SECTION  -->
     <section id="suitability" class="refresh-section" aria-labelledby="suitability-title">
         <div class="container">
             <div class="refresh-grid">
@@ -137,7 +146,7 @@ get_header();
                         </footer>
                     </article>
 
-                    <!-- Patient Card 3 (Overflowing Peek Card item) -->
+                    <!-- Patient Card 3 -->
                     <article class="story-card">
                         <header class="card-brand-header">
                              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/lifestyle-smiles-horizontal-gold.png" alt="Lifestyle Smiles" class="brand-icon" loading="lazy">
@@ -169,7 +178,7 @@ get_header();
     </section>
 
     <!-- 4. WHY LIFESTYLE SMILES SECTION -->
-    <section class="why-us-section">
+    <section class="why-us-section" id="journey">
         <div class="container">
             
             <div class="why-us-header text-center">
@@ -212,7 +221,7 @@ get_header();
     </section>
 
     <!-- 5. CLINICIAN PRESENTATION SECTION -->
-    <section class="doctor-slider-section" aria-label="Clinical Staff Profile Portfolio">
+    <section class="doctor-slider-section" id="aboutus" aria-label="Clinical Staff Profile Portfolio">
         <div class="container">
             <div class="doctor-slider-grid">
                 
@@ -294,13 +303,13 @@ get_header();
         </div>
     </section>
 
-    <!-- 6. ASSESSMENT SECTION (Restored original class nested setups for image_d79f03.jpg) -->
+    <!-- 6. ASSESSMENT SECTION -->
     <section id="assessment" class="assessment-section" aria-labelledby="assessment-heading">
         <div class="container">
             <div class="assessment-grid">
                 
                 <!-- LEFT COLUMN: Progress Track Steps Panel -->
-                <div class="steps-progress-column">
+                <div class="steps-progress-column" id="pricing">
                     <h2 id="assessment-heading" class="section-title">Check Your<br>Suitability <span class="italic-serif text-gold">Online</span></h2>
                     <p class="assessment-intro">If you are considering a <strong>same-day smile treatment</strong>, you can begin with an online assessment.</p>
                     
@@ -346,7 +355,7 @@ get_header();
                 <!-- RIGHT COLUMN: Elegant Form Panel Card -->
                 <div class="form-wrapper-card" role="region" aria-live="polite" aria-label="Intake Application UI Card Form">
                 <form id="suitabilityForm" method="POST" action="<?php echo esc_url( admin_url('admin-post.php') ); ?>" enctype="multipart/form-data">    
-<input type="hidden" name="action" value="handle_smile_assessment">
+                <input type="hidden" name="action" value="handle_smile_assessment">
                 <!-- STEP PANEL 1: Questionnaire -->
                         <div class="form-step-panel active" id="step-panel-1">
                             <div class="form-panel-header text-center">
@@ -368,10 +377,11 @@ get_header();
                                 <input type="text" id="last_name" name="last_name" placeholder="Enter your last name" autocomplete="family-name" required aria-required="true">
                             </div>
 
+                         
                             <div class="form-group-row form-group-date">
-                                <label for="dob">DATE OF BIRTH*</label>
-                                <input type="text" id="dob" name="dob" placeholder="DD/MM/YYYY" onfocus="(this.type='date')" autocomplete="bday" required aria-required="true">
-                            </div>
+                            <label for="dob">DATE OF BIRTH*</label>
+                            <input type="text" id="dob" name="dob" placeholder="DD/MM/YYYY" onfocus="(this.type='date')" autocomplete="bday" required aria-required="true">
+                        </div>
 
                             <div class="form-group-row">
                                 <fieldset class="radio-fieldset-wrapper" style="border:none; padding:0; margin:0;">
@@ -414,72 +424,56 @@ get_header();
                             <p class="secure-info-note text-center">Your information is transmitted securely.</p>
                         </div>
 
-                        <!-- STEP PANEL 2: Upload Framework -->
-                        <!-- <div class="form-step-panel" id="step-panel-2">
-                            <div class="form-panel-header text-center">
-                                <div class="panel-icon-badge">
-                                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/icon-camera-gold.svg" alt="" class="panel-header-svg" aria-hidden="true">
-                                </div>
-                                <span class="panel-step-label">Step 2:</span>
-                                <h3 class="panel-title-text">Upload Four Smile Photos</h3>
-                                <p class="panel-subtitle-text">Upload front, left side, right side, and tilted smile photos</p>
-                            </div>
-                            
-                            <div class="placeholder-alert-text text-center" style="padding: 40px 0; color: #666;">
-                                <p style="margin:0;">[Photo Upload Inputs Area]</p>
-                            </div>
-                            
-                            <div class="form-actions-row dual-buttons" style="display: flex; gap: 15px; justify-content: center;">
-                                <button type="button" class="btn btn-outline-back" style="background: #FFF; border: 1px solid #C29B6F; color: #C29B6F; border-radius: 50px; height: 48px; width: 120px; cursor: pointer;" onclick="goToStep(1)">&larr; Back</button>
-                                <button type="button" class="btn btn-gold-next" onclick="goToStep(3)">Next &rarr;</button>
-                            </div>
-                        </div> -->
+                    
 
-<!-- STEP PANEL 2: Upload Framework -->
-<div class="form-step-panel" id="step-panel-2">
-    <!-- Header -->
-    <div class="form-panel-header text-center">
-        <div class="step-icon-box">
-                                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/image-icon.svg" alt="" class="step-svg" aria-hidden="true">
-                            </div>
-        <span class="step-body-text" style="font-size: 14px; color: #4A5565;">Step 2:</span>
-        <h3 class="step-title">Upload Four Smile Photos</h3>
-        <p class="step-body-text">Upload front, left side, right side, and tilted smile photos.</p>
-    </div>
-    
-    <!-- Upload Area -->
-    <label for="smile-upload" class="upload-container">
-        <input type="file" id="smile-upload" name="smile_photos[]" accept="image/*" style="display: none;">
-        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/upload-icon.svg" width="24" height="24">
-        <p class="step-body-text" style="margin-top: 8px;">Front Smile</p>
-    </label>
+                    <!-- STEP PANEL 2: Upload Framework -->
+                    <div class="form-step-panel" id="step-panel-2">
+                        <!-- Header -->
+                        <div class="form-panel-header text-center">
+                            <div class="step-icon-box">
+                                                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/image-icon.svg" alt="" class="step-svg" aria-hidden="true">
+                                                </div>
+                            <span class="step-body-text" style="font-size: 14px; color: #4A5565;">Step 2:</span>
+                            <h3 class="step-title">Upload Four Smile Photos</h3>
+                            <p class="step-body-text">Upload front, left side, right side, and tilted smile photos.</p>
+                        </div>
+                        
+                        <!-- Upload Area -->
+                        <label for="smile-upload" class="upload-container">
+                            <input type="file" id="smile-upload" name="smile_photos[]" accept="image/*" style="display: none;">
+                            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/upload-icon.svg" width="24" height="24">
+                            <p class="step-body-text" style="margin-top: 8px;">Front Smile</p>
+                        </label>
 
-    <!-- Reference Text: Forced to one line -->
-    <p class="reference-instruction">Make sure to upload photo as in the reference</p>
-    
-    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/smile.webp" class="reference-image-box">
+                        <!-- Reference Text: Forced to one line -->
+                        <p class="reference-instruction">Make sure to upload photo as in the reference</p>
+                        
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/smile.webp" class="reference-image-box">
 
-    <!-- Next Button -->
-    <div class="form-actions-row" style="text-align: center; margin-top: 8px;">
-        <button type="button" class="btn btn-gold-next" onclick="goToStep(3)">Next →</button>
-    </div>
-    
-    <p class="step-body-text" style="font-size: 12px; color: #99A1AF; text-align: center; margin-top: 16px;">Your information is transmitted securely.</p>
-</div>
+                        <!-- Next Button -->
+                        <div class="form-actions-row" style="text-align: center; margin-top: 8px;">
+                            <button type="button" class="btn btn-gold-next" onclick="goToStep(3)">Next →</button>
+                        </div>
+                        
+                        <p class="step-body-text" style="font-size: 12px; color: #99A1AF; text-align: center; margin-top: 16px;">Your information is transmitted securely.</p>
+                    </div>
+
+
+
+
+
                         <!-- STEP PANEL 3: Review Framework -->
                         <div class="form-step-panel" id="step-panel-3">
                             <div class="form-panel-header text-center">
-                                <div class="panel-icon-badge">
-                                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/icon-stethoscope-gold.svg" alt="" class="panel-header-svg" aria-hidden="true">
-                                </div>
+                              <div class="step-icon-box">
+                                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/stethoscope.svg" alt="" class="step-svg" aria-hidden="true">
+                            </div>
                                 <span class="panel-step-label">Step 3:</span>
                                 <h3 class="panel-title-text">Clinical Review</h3>
                                 <p class="panel-subtitle-text">Ready to submit your profile for assessment</p>
                             </div>
                             
-                            <div class="placeholder-alert-text text-center" style="padding: 40px 0; color: #666;">
-                                <p style="margin:0;">Ready to submit your profile for assessment.</p>
-                            </div>
+                         
                             
                             <div class="form-actions-row dual-buttons" style="display: flex; gap: 15px; justify-content: center;">
                                 <button type="button" class="btn btn-outline-back" style="background: #FFF; border: 1px solid #C29B6F; color: #C29B6F; border-radius: 50px; height: 48px; width: 120px; cursor: pointer;" onclick="goToStep(2)">&larr; Back</button>
